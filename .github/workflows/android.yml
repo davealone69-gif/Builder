@@ -31,7 +31,9 @@ jobs:
           cache: gradle
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-      - name: Accept licenses + install platform
+      with:
+        packages: 'platform-tools'
+        accept-android-sdk-licenses: true      - name: Accept licenses + install platform
         run: |
           yes | sdkmanager --licenses || true
           sdkmanager "platforms;android-34" "build-tools;34.0.0"
